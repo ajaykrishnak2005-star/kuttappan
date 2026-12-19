@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuttappan</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-mood="idle">
+
+<main class="veranda">
+  <header>
+    <h1 lang="ml">കുട്ടപ്പൻ</h1>
+    <p id="status" role="status">Press the mic and talk.</p>
+  </header>
+
+  <div class="speech" id="speech" hidden>
+    <p class="heard" id="heard" dir="auto"></p>
+    <p class="said" id="said" dir="auto"></p>
+  </div>
+
+  <div class="stage">
+    <svg class="kuttappan" viewBox="0 0 320 360" role="img" aria-label="Kuttappan, an older man with a big moustache">
+      <g class="body">
+        <!-- shirt, and the kasavu cloth on his shoulder -->
+        <path d="M40 360c0-70 46-100 120-100s120 30 120 100z" fill="#fbfbf4"/>
+        <path d="M132 258l28 34 28-34-10-10h-36z" fill="#8a5233"/>
+        <path d="M132 258l28 34-18 16-24-42zM188 258l-28 34 18 16 24-42z" fill="#e4e8dc"/>
+        <circle cx="160" cy="322" r="3.5" fill="#9fb0a2"/><circle cx="160" cy="344" r="3.5" fill="#9fb0a2"/>
+        <path d="M214 264c26 4 46 18 56 42l-12 54h-40c4-36 4-68-4-96z" fill="#f2efdf"/>
+        <path d="M224 267c8 28 10 60 6 93h8c4-33 1-64-7-91z" fill="#d79b1e"/>
+        <path d="M248 278c6 24 6 54 2 82h5c4-27 3-54-2-78z" fill="#d79b1e"/>
+      </g>
+      <g class="head">
+        <path d="M138 222h44v34c-10 14-34 14-44 0z" fill="#8a5233"/>
+        <ellipse cx="82" cy="150" rx="15" ry="22" fill="#a4653f"/><ellipse cx="238" cy="150" rx="15" ry="22" fill="#a4653f"/>
+        <path d="M86 130c0-58 32-84 74-84s74 26 74 84c0 66-28 108-74 108s-74-42-74-108z" fill="#b87549"/>
+        <!-- white hair at the sides, bald on top -->
+        <path d="M88 142c-16-40-4-84 32-96-16 18-22 44-24 66z" fill="#eef0ea"/>
+        <path d="M232 142c16-40 4-84-32-96 16 18 22 44 24 66z" fill="#eef0ea"/>
+        <!-- sandalwood mark -->
+        <rect x="140" y="88" width="40" height="7" rx="3.5" fill="#f0d08a"/><circle cx="160" cy="103" r="4" fill="#a3281c"/>
+        <g class="brows" fill="none" stroke="#eef0ea" stroke-width="9" stroke-linecap="round">
+          <path class="brow-l" d="M108 124q16-10 32-1"/><path class="brow-r" d="M180 123q16-9 32 1"/>
+        </g>
+        <g class="eyes">
+          <ellipse cx="126" cy="148" rx="13" ry="12" fill="#fff"/><ellipse cx="194" cy="148" rx="13" ry="12" fill="#fff"/>
+          <g class="pupils"><circle cx="127" cy="149" r="6.5" fill="#1d1a16"/><circle cx="193" cy="149" r="6.5" fill="#1d1a16"/></g>
+        </g>
+        <g class="lids" fill="none" stroke="#6d3d24" stroke-width="4" stroke-linecap="round">
+          <path d="M113 149q13 9 26 0"/><path d="M181 149q13 9 26 0"/>
+        </g>
+        <path d="M160 146c-4 16-14 24-12 32 3 8 21 8 24 0 2-8-8-16-12-32z" fill="#a4653f"/>
+        <ellipse class="mouth" cx="160" cy="212" rx="20" ry="5" fill="#5a1d16"/>
+        <path class="moustache" d="M160 188c-14-10-34-6-44 6-8 9-18 10-24 4 4 18 24 24 42 18 12-4 20-10 26-14 6 4 14 10 26 14 18 6 38 0 42-18-6 6-16 5-24-4-10-12-30-16-44-6z" fill="#f7f8f3"/>
+      </g>
+      <g class="dots" fill="#0d4037"><circle cx="262" cy="70" r="7"/><circle cx="282" cy="50" r="9"/><circle cx="304" cy="26" r="11"/></g>
+    </svg>
+  </div>
+
+  <div class="floor">
+    <button id="mic" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm7-4a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.9V21a1 1 0 0 0 2 0v-3.1A7 7 0 0 0 19 11z"/></svg>
+      <span id="mic-label">Talk to Kuttappan</span>
+    </button>
+  </div>
+</main>
+
+<aside class="day" aria-label="Your day">
+  <p class="notice" id="notice" role="alert" hidden></p>
+
+  <section class="setup" id="setup" hidden>
+    <h2>Finish setting up</h2>
+    <p>Add these to the .env file, then reload this page:</p>
+    <ul id="missing"></ul>
+  </section>
+
+  <section class="video" id="video" hidden>
+    <div class="screen" id="screen"></div>
+    <div class="caption"><p id="video-title" dir="auto"></p><button id="stop-video" type="button">Stop video</button></div>
+  </section>
+
+  <section>
+    <h2 id="date">Today</h2>
+    <p class="focus" id="focus" dir="auto"></p>
+    <ul class="meetings" id="meetings"></ul>
+    <p id="mail"></p>
+    <a class="connect" id="connect" href="/auth/google" hidden>Connect Google</a>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <ul class="projects" id="projects"></ul>
+  </section>
+</aside>
+
+</body>
+</html>

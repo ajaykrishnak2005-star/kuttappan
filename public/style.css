@@ -1,0 +1,164 @@
+/* A Kerala veranda: painted green wall, red oxide floor, white cloth with a kasavu edge. */
+@font-face { font-family: Baloo; font-weight: 700; src: url(/fonts/baloo-chettan-2/baloo-chettan-2-latin-700-normal.woff2); }
+@font-face { font-family: Baloo; font-weight: 700; src: url(/fonts/baloo-chettan-2/baloo-chettan-2-malayalam-700-normal.woff2); unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Manjari; font-weight: 400; src: url(/fonts/manjari/manjari-latin-400-normal.woff2); }
+@font-face { font-family: Manjari; font-weight: 400; src: url(/fonts/manjari/manjari-malayalam-400-normal.woff2); unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Manjari; font-weight: 700; src: url(/fonts/manjari/manjari-latin-700-normal.woff2); }
+@font-face { font-family: Manjari; font-weight: 700; src: url(/fonts/manjari/manjari-malayalam-700-normal.woff2); unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC; }
+
+:root {
+  --wall: #8fc9b0;
+  --wall-low: #0d4037;
+  --floor: #98291d;
+  --cloth: #fcfdf9;
+  --kasavu: #d79b1e;
+  --ink: #12302a;
+  --soft: #4c655e;
+  --loud: 0;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  background: var(--cloth);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 Manjari, 'Nirmala UI', sans-serif;
+}
+h1, h2, button, .connect { font-family: Baloo, 'Nirmala UI', sans-serif; font-weight: 700; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--kasavu); outline-offset: 3px; }
+
+/* Left: him */
+.veranda {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 620px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  /* wall, dark painted skirting, oxide floor */
+  background: linear-gradient(var(--wall) 0 calc(100% - 208px), var(--wall-low) 0 calc(100% - 148px), var(--floor) 0);
+}
+header { grid-row: 1; padding: 2rem 2.5rem 0; }
+/* Manjari, because Baloo breaks the doubled letters in his name */
+h1 { font-family: Manjari, 'Nirmala UI', sans-serif; font-size: clamp(3rem, 6vw, 5.25rem); line-height: 1.25; color: var(--wall-low); }
+#status { font-size: 1.25rem; }
+.speech {
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
+  margin: 1rem 2.5rem;
+  padding: 1rem 1.25rem .875rem;
+  max-width: 34rem;
+  background: var(--cloth);
+  border-radius: 1.25rem 1.25rem 1.25rem .25rem;
+}
+.heard { color: var(--soft); }
+.said { font-size: 1.25rem; line-height: 1.45; }
+.heard:empty, .said:empty { display: none; }
+.stage { grid-row: 3; text-align: center; margin-bottom: -2px; }
+.kuttappan { display: inline-block; vertical-align: bottom; height: min(46vh, 400px); width: auto; max-width: 100%; overflow: visible; }
+.floor { grid-row: 4; height: 148px; display: grid; place-items: center; background: var(--floor); z-index: 1; }
+
+#mic {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 68px;
+  padding: 0 2rem 0 1.5rem;
+  border: 0;
+  border-radius: 34px;
+  background: var(--cloth);
+  color: var(--floor);
+  font-size: 1.375rem;
+  cursor: pointer;
+  box-shadow: 0 0 0 calc(var(--loud) * 14px) #ffffff45;
+}
+#mic:hover { background: #ffedc4; }
+#mic[aria-pressed=true] { background: var(--kasavu); color: #2b1503; }
+#mic:disabled { cursor: progress; opacity: .75; }
+
+/* Moods */
+.lids, .dots { opacity: 0; }
+.head { transform-origin: 160px 250px; transition: transform .35s; }
+.brows, .pupils { transition: transform .25s; }
+.mouth { transform-origin: 160px 210px; transform: scaleY(calc(.5 + var(--loud) * 3)); }
+[data-mood=idle] .eyes { opacity: 0; }
+[data-mood=idle] .lids { opacity: 1; }
+[data-mood=listening] .head { transform: rotate(-6deg); }
+[data-mood=listening] .brows { transform: translateY(-7px); }
+[data-mood=thinking] .head { transform: rotate(4deg); }
+[data-mood=thinking] .pupils { transform: translate(5px, -6px); }
+[data-mood=thinking] .brow-l { transform: translateY(5px); }
+[data-mood=thinking] .dots { opacity: 1; }
+[data-mood=thinking] .dots circle { animation: think 1.2s infinite both; }
+.dots circle:nth-child(2) { animation-delay: .2s !important; }
+.dots circle:nth-child(3) { animation-delay: .4s !important; }
+@keyframes think { 0%, 70%, 100% { opacity: .2; } 35% { opacity: 1; } }
+
+/* Right: the day */
+.day {
+  padding: 2.25rem 3rem 3rem 2.75rem;
+  border-left: 14px solid var(--kasavu);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+h2 { font-size: 1.75rem; line-height: 1.2; margin-bottom: .5rem; }
+.focus { font-size: 1.25rem; margin-bottom: 1rem; }
+.focus:empty { display: none; }
+.meetings li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: .375rem 0; }
+.meetings time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.meetings .plain { display: block; color: var(--soft); }
+#mail { margin-top: .75rem; }
+.connect, .caption button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .625rem 1.25rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--wall-low);
+  color: #fff;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.connect:hover, .caption button:hover { background: #17594d; }
+
+.projects li { padding: .875rem 0 1.125rem; }
+.projects .name { font-weight: 700; font-size: 1.1875rem; display: flex; justify-content: space-between; gap: 1rem; }
+.projects .due { font-weight: 400; font-size: 1.0625rem; white-space: nowrap; }
+.projects .late { color: var(--floor); font-weight: 700; }
+.projects progress { display: block; width: 100%; height: 10px; margin: .375rem 0 .5rem; border: 0; border-radius: 5px; overflow: hidden; background: #d8e8df; appearance: none; }
+.projects progress::-webkit-progress-bar { background: #d8e8df; }
+.projects progress::-webkit-progress-value { background: var(--wall-low); }
+.projects progress::-moz-progress-bar { background: var(--wall-low); }
+.projects .done { color: var(--soft); }
+
+.notice { padding: .875rem 1.125rem; background: #fbe3dd; color: #6f1a10; border-radius: .5rem; }
+.setup li { font-weight: 700; }
+.screen { aspect-ratio: 16 / 9; background: #000; }
+.screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+.caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: .625rem; }
+.caption button { margin: 0; flex: none; }
+
+@media (max-width: 860px) {
+  body { grid-template-columns: minmax(0, 1fr); }
+  .veranda { position: relative; }
+  header { padding: 1.5rem 1.5rem 0; }
+  .speech { margin: 1rem 1.5rem; }
+  .day { border-left: 0; border-top: 14px solid var(--kasavu); padding: 2rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .head, .brows, .pupils { transition: none; }
+  [data-mood=thinking] .dots circle { animation: none; }
+}

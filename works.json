@@ -1,0 +1,19 @@
+{
+  "owner": "Your name",
+  "company": "Your company",
+  "projects": [
+    {
+      "id": "sample-project",
+      "name": "Sample project (edit works.json)",
+      "status": "In progress",
+      "progress": 60,
+      "due": "2026-12-28",
+      "today": "Finished the first draft",
+      "next": "Send the draft for approval"
+    }
+  ],
+  "today": {
+    "focus": "Replace this sample with your real projects",
+    "due": ["Sample project (edit works.json)"]
+  }
+}
