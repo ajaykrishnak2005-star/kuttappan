@@ -10,6 +10,8 @@ He cannot send mail or create events: his Google access is read only.
 
 ## Set up
 
+On a fresh copy, first copy `.env.example` to `.env`.
+
 1. **Gemini key.** Create one at https://aistudio.google.com/apikey and paste it
    after `GEMINI_API_KEY=` in `.env`. He can talk as soon as this is done.
 2. **YouTube key.** In https://console.cloud.google.com create a project, enable
@@ -23,6 +25,7 @@ He cannot send mail or create events: his Google access is read only.
    - Reload the page and click **Connect Google**. Google warns that the app is
      unverified, because it is your own. Choose Advanced, then continue.
 4. **Projects.** Replace the sample in `works.json` with your own. About five is a good number.
+   The file is created from `works.example.json` on first run and stays out of git.
 
 While the Google app is in "Testing", Google ends the sign-in after 7 days.
 Click Connect Google again, or set the app to "In production" to stop that.
